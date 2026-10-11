@@ -1,0 +1,22 @@
+== Concrete sizing questions ==
+
+Max context before KV exceeds VRAM (batch 1, fp16 KV):
+  Llama-2-7B  fp16 on RTX 4090 :     20,071 tokens
+  Llama-2-7B  fp16 on H100     :    126,882 tokens
+  Llama-2-70B int4 on H100     :    138,890 tokens
+  Mixtral-8x7B fp16 on H100    :          0 tokens
+
+Min GPUs to hold the weights (90% usable memory):
+  Llama-2-70B    fp16: H100 x 2,  B200 x 1,  RTX 4090 x 7
+  Llama-3.1-405B fp16: H100 x 12,  B200 x 5
+  Llama-3.1-405B int4: H100 x 3,  B200 x 2
+
+Batch where decode turns compute-bound (fp16, H100 SXM):
+  Llama-2-70B (GQA) ctx 256 : B* = 360
+  Llama-2-70B (GQA) ctx 4096: B* = inf
+  Llama-2-7B  (MHA) ctx 4096: B* = inf  <- per-token KV reads beat per-token FLOPs: batching never wins
+
+Decode operating points (fp16, ctx 4096, H100 SXM):
+  Llama-2-7B  B=1    AI=   0.98 FLOP/B        214 tok/s  [bandwidth-bound]
+  Llama-2-7B  B=32   AI=   5.98 FLOP/B      1,304 tok/s  [bandwidth-bound]
+  Llama-2-7B  B=256  AI=   6.98 FLOP/B      1,523 tok/s  [bandwidth-bound]

@@ -1,0 +1,67 @@
+{
+  "cpu_threads": 2,
+  "loadavg_1min": 10.44091796875,
+  "matmul": {
+    "gflops": 81.33112208595477,
+    "per_point": [
+      158.40448544756825,
+      81.33112208595477,
+      75.32240939392604
+    ]
+  },
+  "copy_bw": {
+    "gbs": 15.580288881963728,
+    "per_point": [
+      22.031477282210794,
+      15.580288881963728,
+      14.687564763721944
+    ]
+  },
+  "model": {
+    "name": "calib-114M",
+    "params": 114046464,
+    "weight_mb_fp32": 456.185856
+  },
+  "hardware": {
+    "gflops": 81.33112208595477,
+    "bw_gbs": 15.580288881963728
+  },
+  "points": [
+    {
+      "batch": 1,
+      "measured_tps": 32.7850933358702,
+      "predicted_tps": 48.046473037863,
+      "ratio_pred_over_meas": 1.4654975218659911,
+      "bound": "bandwidth",
+      "context": 48,
+      "step_time_ms": 30.50166701541457,
+      "pred_step_time_ms": 20.813182254022067,
+      "ceiling_gflops": 158.40448544756825,
+      "ceiling_bw_gbs": 22.031477282210794
+    },
+    {
+      "batch": 2,
+      "measured_tps": 19.35983218897722,
+      "predicted_tps": 67.60745724876897,
+      "ratio_pred_over_meas": 3.4921509953615293,
+      "bound": "bandwidth",
+      "context": 48,
+      "step_time_ms": 103.30668057849834,
+      "pred_step_time_ms": 29.58253543896472,
+      "ceiling_gflops": 81.33112208595477,
+      "ceiling_bw_gbs": 15.580288881963728
+    },
+    {
+      "batch": 4,
+      "measured_tps": 26.59878788993923,
+      "predicted_tps": 126.17558412678157,
+      "ratio_pred_over_meas": 4.743659171570989,
+      "bound": "bandwidth",
+      "context": 48,
+      "step_time_ms": 150.38279249984043,
+      "pred_step_time_ms": 31.701854425185694,
+      "ceiling_gflops": 75.32240939392604,
+      "ceiling_bw_gbs": 14.687564763721944
+    }
+  ]
+}
